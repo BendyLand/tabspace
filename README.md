@@ -39,7 +39,7 @@ The file is modified in-place.
 | `-tab` | Convert spaces to tabs |
 | `-space` | Convert tabs to spaces |
 | `-strip` | Strip trailing whitespace only |
-| `-N` | Spaces per tab (e.g. `-2`, `-4`). Default: `4` |
+| `-N` | Spaces per tab (e.g., `-2`, `-4`). Default: `4` |
 
 Flag matching is case-insensitive and substring-based — `-tabs`, `-totabs`, `-TAB` all work.
 

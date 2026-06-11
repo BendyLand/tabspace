@@ -31,12 +31,35 @@ let runProgram (args: string[]): int =
         | _ ->
             printfn "File not found"
             1
+
+let printHelp =
+    printfn """
+    Usage: tabspace <file> [flags]
+    Flags:
+        -tabs   : Convert to tabs.
+        -spaces : Convert to spaces.
+        -strip  : Strip trailing whitespace only.
+        -N      : Spaces per tab (e.g., -2, -4; Default: 4).
+
+    Examples:
+        # Auto-detect and convert
+        tabspace main.c
+
+        # Convert tabs to 2-space indentation
+        tabspace main.c -space -2
+
+        # Convert spaces to tabs (4 spaces = 1 tab)
+        tabspace main.c -tab -4
+
+        # Strip trailing whitespace only
+        tabspace main.c -strip
+    """
         
 [<EntryPoint>]
 let main args =
     match Array.length args with
     | 0 ->
-        printfn "Usage: tabspace <file> [flags]"
+        printHelp
         1
     | _ ->
         runProgram args
