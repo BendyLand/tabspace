@@ -32,7 +32,7 @@ let runProgram (args: string[]): int =
             printfn "File not found"
             1
 
-let printHelp =
+let printHelp () =
     printfn """
     Usage: tabspace <file> [flags]
     Flags:
@@ -59,7 +59,7 @@ let printHelp =
 let main args =
     match Array.length args with
     | 0 ->
-        printHelp
+        printHelp ()
         1
     | _ ->
         runProgram args
