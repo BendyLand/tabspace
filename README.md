@@ -1,6 +1,6 @@
 # tabspace
 
-A command-line tool for converting between tabs and spaces in source files. Written in F# targeting .NET 8.
+A command-line tool for converting between tabs and spaces in source files. Written in Haskell.
 
 ## Features
 
@@ -11,15 +11,14 @@ A command-line tool for converting between tabs and spaces in source files. Writ
 
 ## Building
 
-**Run directly with .NET:**
+**Run directly with `runghc`:**
 ```sh
-dotnet run -- <file> [flags]
+runghc Main.hs <file> [flags]
 ```
 
-**Build a native self-contained binary (Linux x64):**
+**Build a native binary:**
 ```sh
-dotnet publish -r linux-x64 -p:PublishSingleFile=true -p:PublishTrimmed=true
-mv bin/Release/net8.0/linux-x64/publish/tabspace .
+ghc -O2 -no-keep-hi-files -no-keep-o-files -o tabspace Main.hs
 ```
 
 After building, the `tabspace` binary can be placed anywhere on your `PATH`.
@@ -77,5 +76,4 @@ Conversion operates line-by-line and only touches leading whitespace — the con
 
 ## Requirements
 
-- [.NET 8 SDK](https://dotnet.microsoft.com/download) (to build)
-- Linux x64 (for the prebuilt native binary target; other targets can be specified via `-r`)
+- [GHC](https://www.haskell.org/ghc/) (to build)

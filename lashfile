@@ -1,7 +1,5 @@
 run:
-	dotnet run -- test.c
+	runghc Main.hs test.c
 
 native:
-	dotnet publish -r linux-x64 -p:PublishSingleFile=true -p:PublishTrimmed=true
-	mv bin/Release/net8.0/linux-x64/publish/tabspace .
-
+	ghc -O2 -no-keep-hi-files -no-keep-o-files -o tabspace Main.hs
