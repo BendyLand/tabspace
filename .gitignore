@@ -1,3 +1,4 @@
 summary*
-bin/
-obj/
+*.hi
+*.o
+tabspace
