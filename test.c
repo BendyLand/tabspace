@@ -1,9 +1,10 @@
-#include <stdio.h>
+/*
+ * block comment
+ */
+int main(void) {
+	if (1) {
+		return 0;
+	}
 
-int main(void)
-{
-	printf("Hello world\n");
-
-	return 0;
+	return 1;
 }
-

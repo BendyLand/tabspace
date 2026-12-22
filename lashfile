@@ -1,5 +1,8 @@
 run:
-	runghc Main.hs test.c
+	stock main.st
 
+test:
+	stock main.st test.c
+	
 native:
-	ghc -O2 -no-keep-hi-files -no-keep-o-files -o tabspace Main.hs
+	stock bundle main.st -o tabspace
